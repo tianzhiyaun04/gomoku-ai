@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>五子棋 · 人机对弈</title>
+<meta name="description" content="纯前端五子棋：棋型评估 + Alpha-Beta 剪枝 + 迭代加深，三档难度，可悔棋。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e2bd84'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%2314171d'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="glow glow-a" aria-hidden="true"></div>
+<div class="glow glow-b" aria-hidden="true"></div>
+
+<main class="app">
+  <header class="hero">
+    <h1>五子棋<span class="sep">·</span>人机对弈</h1>
+    <p class="sub">棋型评分 + Alpha-Beta 搜索 · 纯前端实现，无需后端</p>
+  </header>
+
+  <div class="layout">
+    <section class="board-card">
+      <div class="board-holder">
+        <canvas id="board" aria-label="五子棋棋盘"></canvas>
+        <div class="result" id="result" hidden>
+          <div class="result-inner">
+            <p class="result-title" id="resultTitle">你赢了</p>
+            <p class="result-sub" id="resultSub"></p>
+            <button class="btn primary" id="resultAgain">再来一局</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="status-card">
+        <div class="turn">
+          <span class="stone-dot" id="turnDot"></span>
+          <div class="turn-text">
+            <p class="turn-label" id="turnLabel">轮到你落子</p>
+            <p class="turn-hint" id="turnHint">你执黑先行</p>
+          </div>
+        </div>
+        <div class="stats">
+          <div><span id="statMoves">0</span><small>手数</small></div>
+          <div><span id="statTime">00:00</span><small>用时</small></div>
+          <div><span id="statThink">—</span><small>AI 用时</small></div>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="group-title">难度</p>
+        <div class="segmented" id="difficulty">
+          <button type="button" data-level="easy">简单</button>
+          <button type="button" data-level="normal" class="active">普通</button>
+          <button type="button" data-level="hard">困难</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="group-title">先手</p>
+        <div class="segmented" id="firstMove">
+          <button type="button" data-first="human" class="active">我执黑</button>
+          <button type="button" data-first="ai">我执白</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="restart">重新开始</button>
+        <button type="button" class="btn ghost" id="undo">悔棋</button>
+      </div>
+
+      <div class="sound-row">
+        <label class="switch">
+          <input type="checkbox" id="soundToggle" checked />
+          <span class="track"><span class="thumb"></span></span>
+          <span class="switch-label">落子音效</span>
+        </label>
+      </div>
+
+      <p class="tip">提示：棋到中盘时 AI 单步思考约 0.3–1.5 秒，困难模式启用 6 层搜索。</p>
+    </aside>
+  </div>
+
+  <footer class="foot">黑白之间，胜负只在五子 — 用鼠标或手指点击棋盘交叉点落子</footer>
+</main>
+
+<script src="js/engine.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
